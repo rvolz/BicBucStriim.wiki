@@ -45,3 +45,5 @@ This example assumes that you are using the standard [Raspbian Wheezy](http://ww
 4. Reload the server: `sudo service nginx reload`
 
 The web server root directory is `/var/www`, so BicBucStriim should be installed there, using the [usual process](http://projekte.textmulch.de/bicbucstriim/#install).
+
+Check [ths discussion](http://www.raspberrypi.org/phpBB3/viewtopic.php?f=2&t=4697) for more information on installing Ngnix on the Raspberry Pi.
