@@ -15,7 +15,7 @@ This example assumes that you are using the standard [Raspbian Wheezy](http://ww
 
 The web server root directory is `/var/www`, so BicBucStriim should be installed there, using the [usual process](http://projekte.textmulch.de/bicbucstriim/#install).
 
-# Lighttpd
+# Lighttpd on Raspberry Pi
 
 This example assumes that you are using the standard [Raspbian Wheezy](http://www.raspbian.org/) distribution. Raspian is derived from Debian, so this example applies also to Debian, Ubuntu etc.
 
@@ -24,10 +24,27 @@ This example assumes that you are using the standard [Raspbian Wheezy](http://ww
 3. Enable the server to handle PHP scripts: `sudo lighty-enable-mod fastcgi-php`
 4. Add *URL Rewriting* for BicBucStriim:
     1. `sudo nano /etc/lighttpd/lighttpd.conf`    
-    2. Add the following lines at the end: `url.rewrite-once = ("^/bbs/(?!(style|img|js|installcheck.php)).*$" => "/bbs/index.php/$1")
+    2. Add the following lines at the end: `url.rewrite-once = ("^/bbs/(?!(style|img|js|installcheck.php)).*$" => "/bbs/index.php/$1")`
     3. Check that `server.modules` includes `mod_redirect`, if not add it.
 5. Reload the server: `sudo service lighttpd force-reload`
 
 The web server root directory is `/var/www`, so BicBucStriim should be installed there, using the [usual process](http://projekte.textmulch.de/bicbucstriim/#install).
 
+Check [Running a lightweight webserver on the Raspberry Pi (lighttpd)](http://www.penguintutor.com/linux/light-webserver) for more information about Lighttpd on the Raspberry Pi.
 
+# Ngnix on Raspberry Pi
+
+This example assumes that you are using the standard [Raspbian Wheezy](http://www.raspbian.org/) distribution. Raspian is derived from Debian, so this example applies also to Debian, Ubuntu etc.
+
+1. Install Nginx and Sqlite3: `sudo apt-get install nginx sqlite3`
+2. Install PHP: `sudo apt-get install php5-common php5-cgi php5 php5-sqlite php5-gd`. Install PHP 5.2+, the Sqlite3 support to read the Calibre metadata and the GD library to generate thumbnails. 
+3. Add *URL Rewriting* for BicBucStriim:
+    1. `sudo nano /etc/nginx/sites-available/default`    
+    2. Change the root directory: `root /var/www`
+    2. Add *RUL Rewriting* for BucBucStriim: 
+        location /bbs/ {
+            try_files $uri $uri/ /bbs/index.php?$request_uri;
+        }
+4. Reload the server: `sudo service nginx reload`
+
+The web server root directory is `/var/www`, so BicBucStriim should be installed there, using the [usual process](http://projekte.textmulch.de/bicbucstriim/#install).
