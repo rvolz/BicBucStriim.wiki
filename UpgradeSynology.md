@@ -20,7 +20,7 @@ With DSM 5 versions the upload of author images might cause errors. One reason f
 
 To solve this problem, either
 
-* add the directory `@tmp` to the open_basedir list (Control Panel, web services, PHP)
+* add the directory `/volume1/@tmp` to the open_basedir list (Control Panel, web services, PHP)
 * change the default upload location for PHP to `/volume1/@tmp/php` by editing `/etc/php/php.ini`, set  `upload_tmp_dir` to `/var/services/tmp/php`
 
 
