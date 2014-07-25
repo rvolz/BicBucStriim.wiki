@@ -47,3 +47,29 @@ This example assumes that you are using the standard [Raspbian Wheezy](http://ww
 The web server root directory is `/var/www`, so BicBucStriim should be installed there, using the [usual process](http://projekte.textmulch.de/bicbucstriim/#install).
 
 Check [this discussion](http://www.raspberrypi.org/phpBB3/viewtopic.php?f=2&t=4697) for more information on installing Ngnix on the Raspberry Pi.
+
+# IIS
+
+IIS configuration provided by @nachtfever, see [here](https://github.com/rvolz/BicBucStriim/issues/78#issuecomment-49889218):
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <system.webServer>
+    <security>
+      <requestFiltering allowDoubleEscaping="True" />
+    </security>
+        <rewrite>
+            <rules>
+                <rule name="slim" patternSyntax="Wildcard">
+                    <match url="*" />
+                    <conditions>
+                        <add input="{REQUEST_FILENAME}" matchType="IsFile" negate="true" />
+                        <add input="{REQUEST_FILENAME}" matchType="IsDirectory" negate="true" />
+                    </conditions>
+                    <action type="Rewrite" url="index.php" />
+                </rule>
+            </rules>
+        </rewrite>
+    </system.webServer>
+</configuration>
+```
