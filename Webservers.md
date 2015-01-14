@@ -41,8 +41,19 @@ This example assumes that you are using the standard [Raspbian Wheezy](http://ww
 3. Add *URL Rewriting* for BicBucStriim:
     1. `sudo nano /etc/nginx/sites-available/default`    
     2. Change the root directory: `root /var/www`
-    3. Add *RUL Rewriting* for BucBucStriim: `location /bbs/ { try_files $uri $uri/ /bbs/index.php?$request_uri; }`
+    3. Add *URL Rewriting* for BucBucStriim, see below
 4. Reload the server: `sudo service nginx reload`
+
+A simple configuration for URL rewriting is:
+```nginx
+location /bbs/ {
+                rewrite ^/(bbs/img/.*)$ /$1 break;
+                rewrite ^/(bbs/js/.*)$ /$1 break;
+                rewrite ^/(bbs/style/.*)$ /$1 break;
+                rewrite ^/bbs/$ /bbs/index.php last;
+                rewrite ^/bbs/(admin/authors|authorslist|login|logout|metadata|search|series|serieslist|tags|tagslist|titles|titleslist|opds)/.*$ /bbs/index.php last;
+ }
+```
 
 The web server root directory is `/var/www`, so BicBucStriim should be installed there, using the [usual process](http://projekte.textmulch.de/bicbucstriim/#install).
 
