@@ -51,7 +51,7 @@ location /bbs/ {
                 rewrite ^/(bbs/js/.*)$ /$1 break;
                 rewrite ^/(bbs/style/.*)$ /$1 break;
                 rewrite ^/bbs/$ /bbs/index.php last;
-                rewrite ^/bbs/(admin/authors|authorslist|login|logout|metadata|search|series|serieslist|tags|tagslist|titles|titleslist|opds)/.*$ /bbs/index.php last;
+                rewrite ^/bbs/(admin|authors|authorslist|login|logout|metadata|search|series|serieslist|tags|tagslist|titles|titleslist|opds)/.*$ /bbs/index.php last;
  }
 ```
 
