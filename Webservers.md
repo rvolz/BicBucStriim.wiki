@@ -2,6 +2,12 @@ BicBucStriim comes with a *.htaccess* file, a configuration for the Apache web s
 
 This section contains usage examples with different web servers or environments. 
 
+# Security, please read!
+
+Please be aware that the hints and recipes below are not full solutions. Some aspects, like security, are not mentioned, because they depend on the use case. If used in a public environment a BicBucStriim installation must be secured like other web applications.
+
+Especially the internal database `data/data.db` should be secured against external downloads!
+
 # Apache on Raspberry Pi
 
 This example assumes that you are using the standard [Raspbian Wheezy](http://www.raspbian.org/) distribution. Raspian is derived from Debian, so this example applies also to Debian, Ubuntu etc.
